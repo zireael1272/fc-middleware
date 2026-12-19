@@ -11,8 +11,10 @@ module.exports.CREATE_TASK_VALIDATION_SCHEMA = yup.object({
   deadline: DATE_VALIDATION_SCHEMA,
 });
 
-module.exports.UPDATE_TASK_VALIDATION_SCHEMA = yup.object({
-  body: TITLE_TASK_VALIDARION_SCHEMA,
-  deadline: DATE_VALIDATION_SCHEMA,
-  isDone: yup.boolean(),
-});
+module.exports.UPDATE_TASK_VALIDATION_SCHEMA = yup
+  .object({
+    body: TITLE_TASK_VALIDARION_SCHEMA,
+    deadline: DATE_VALIDATION_SCHEMA,
+    isDone: yup.boolean(),
+  })
+  .noUnknown();
