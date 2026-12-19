@@ -1,52 +1,52 @@
-const { v4: uuidv4 } = require('uuid')
+const { v4: uuidv4 } = require("uuid");
 
 const tasksDB = [
   {
-    id: '0',
-    body: 'task',
-    deadline: '2026-12-13',
-    isDone: false
-  }
-]
+    id: "0",
+    body: "task",
+    deadline: "2026-12-13",
+    isDone: false,
+  },
+];
 
 class TasksDB {
-  constructor (tasks = []) {
-    this.tasks = [...tasks]
+  constructor(tasks = []) {
+    this.tasks = [...tasks];
   }
 
-  createTask (newTask) {
-    this.tasks.push({ ...newTask, id: uuidv4(), isDone: false })
-    return this.tasks[this.tasks.length - 1]
+  createTask(newTask) {
+    this.tasks.push({ ...newTask, id: uuidv4(), isDone: false });
+    return this.tasks[this.tasks.length - 1];
   }
 
-  getTasks () {
-    return [...this.tasks]
+  getTasks() {
+    return [...this.tasks];
   }
 
-  getTaskById (id) {
-    const foundTaskIndex = this.tasks.findIndex(t => t.id === id)
-    return foundTaskIndex === -1 ? null : this.tasks[foundTaskIndex]
+  getTaskById(id) {
+    const foundTaskIndex = this.tasks.findIndex((t) => t.id === id);
+    return foundTaskIndex === -1 ? null : this.tasks[foundTaskIndex];
   }
 
-  updateTask (id, values) {
-    const foundTaskIndex = this.tasks.findIndex(t => t.id === id)
+  updateTask(id, values) {
+    const foundTaskIndex = this.tasks.findIndex((t) => t.id === id);
     if (foundTaskIndex !== -1) {
       this.tasks[foundTaskIndex] = {
         ...this.tasks[foundTaskIndex],
-        ...values
-      }
+        ...values,
+      };
     }
 
-    return foundTaskIndex === -1 ? null : this.tasks[foundTaskIndex]
+    return foundTaskIndex === -1 ? null : this.tasks[foundTaskIndex];
   }
 
-  deleteTask (id) {
-    const foundTaskIndex = this.tasks.findIndex(t => t.id === id)
+  deleteTask(id) {
+    const foundTaskIndex = this.tasks.findIndex((t) => t.id === id);
 
-    return foundTaskIndex === -1 ? null : this.tasks.splice(foundTaskIndex, 1)
+    return foundTaskIndex === -1 ? null : this.tasks.splice(foundTaskIndex, 1);
   }
 }
 
-const tasksDBInstance = new TasksDB(tasksDB)
+const tasksDBInstance = new TasksDB(tasksDB);
 
-module.exports = tasksDBInstance
+module.exports = tasksDBInstance;
